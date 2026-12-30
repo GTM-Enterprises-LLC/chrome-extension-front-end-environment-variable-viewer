@@ -101,6 +101,10 @@
         stroke-linecap="round" stroke-linejoin="round">
         <path d="M20 6 9 17l-5-5" />
       </symbol>
+      <symbol id="icon-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </symbol>
     </defs>
   </svg>
 
@@ -111,6 +115,12 @@
         <h1>EnvVars</h1>
       </div>
       <div class="header-actions">
+        <a id="feedbackLink" class="icon-btn" target="_blank" rel="noopener"
+          href="https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues/new/choose"
+          title="Feedback: report a problem or suggest a feature" aria-label="Send feedback"><svg class="icon icon-md"
+            focusable="false">
+            <use href="#icon-message"></use>
+          </svg></a>
         <button id="themeToggle" class="icon-btn" title="Toggle light/dark mode" aria-label="Toggle theme">
           <span class="theme-icon theme-sun" aria-hidden="true"><svg class="icon icon-md" focusable="false">
               <use href="#icon-sun"></use>
@@ -125,6 +135,16 @@
           </svg></button>
       </div>
     </header>
+
+    <!-- Review request: shown rarely, see feedback.js -->
+    <div id="reviewBanner" class="review-banner hidden" role="status">
+      <span class="review-text">Finding EnvVars useful?</span>
+      <a id="reviewLink" class="review-action review-primary" target="_blank" rel="noopener"
+        href="https://chromewebstore.google.com/">Leave a review</a>
+      <a id="reviewProblemLink" class="review-action" target="_blank" rel="noopener"
+        href="https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues/new?template=bug_report.yml">Report a problem</a>
+      <button id="reviewDismiss" class="review-dismiss" title="Not now" aria-label="Not now">&times;</button>
+    </div>
 
     <div id="loading" class="loading">
       <div class="spinner"></div>
@@ -245,6 +265,7 @@
 
   <script src="analytics-config.js"></script>
   <script src="analytics.js"></script>
+  <script src="feedback.js"></script>
   <script src="popup.js"></script>
 </body>
 

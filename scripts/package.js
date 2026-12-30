@@ -30,6 +30,7 @@ const RELEASE_FILES = [
   'popup.css',
   'popup.js',
   'analytics.js',
+  'feedback.js',
   'icon16.png',
   'icon48.png',
   'icon128.png',

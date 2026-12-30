@@ -1,6 +1,6 @@
 {
   "name": "envvars-chrome-extension",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "description": "Chrome extension to detect environment variables and hardcoded secrets in React, Vue, Angular, Svelte, Next.js, and other frontend frameworks",
   "repository": {
     "type": "git",
@@ -22,7 +22,7 @@
     "cypress:run:chrome": "cypress run --browser chrome",
     "test:e2e": "playwright test playwright/simple.spec.js",
     "test:e2e:full": "playwright test playwright/extension.spec.js",
-    "test:e2e:analytics": "playwright test playwright/analytics.spec.js --reporter=list",
+    "test:e2e:analytics": "playwright test playwright/analytics.spec.js playwright/feedback.spec.js --reporter=list",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test playwright/simple.spec.js --headed",
     "test:e2e:debug": "playwright test --debug",

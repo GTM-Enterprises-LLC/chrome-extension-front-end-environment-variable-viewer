@@ -1,0 +1,54 @@
+name: Report a problem
+description: Something in EnvVars is broken, wrong or missing.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this.
+
+        **Issues are public.** Don't paste environment variable values, secrets, API keys or private URLs. Variable names with the values replaced (for example `VITE_API_KEY=***`) are fine.
+  - type: input
+    id: version
+    attributes:
+      label: EnvVars version
+      description: Filled in when you open this from the extension. Otherwise it's on the EnvVars card at chrome://extensions.
+      placeholder: "3.7.0"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did EnvVars do instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: A public site or a minimal project where it happens helps most.
+      placeholder: |
+        1. Open ...
+        2. Click the EnvVars icon
+        3. ...
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Framework of the page
+      options:
+        - React (Create React App)
+        - Vite
+        - Next.js
+        - Vue
+        - Nuxt
+        - Gatsby
+        - Angular
+        - Svelte / SvelteKit
+        - Other
+        - Not sure
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      description: From chrome://version, for example "Chrome 131.0.6778.86".

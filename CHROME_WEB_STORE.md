@@ -93,9 +93,13 @@ Clean, modern interface with:
 - Export to JSON or .env format for reports
 - Responsive design that fits your workflow
 
-### 🔄 Recent Updates (v3.6.0)
+### 🔄 Recent Updates (v3.7.0)
 
-**New in v3.6.0:**
+**New in v3.7.0:**
+- Feedback button in the popup header for reporting problems and suggesting features
+- An occasional, easy-to-dismiss request for a review, at most twice
+
+**v3.6.0:**
 - Anonymous, opt-out usage statistics to guide future improvements (no page data is ever sent)
 - Stability and release-process improvements
 
@@ -214,7 +218,7 @@ https://gtmenterprisesllc.com/support
 (Alternative: https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues)
 
 ## Version
-3.6.0
+3.7.0
 
 ## Permissions Justification
 
@@ -225,7 +229,7 @@ Required to read the current page's JavaScript content and extract environment v
 Required to inject content scripts that scan the page's JavaScript bundles for environment variables and secrets.
 
 **storage**
-Stores the user's light/dark theme choice, their usage-analytics choice, and a random analytics install ID on the device.
+Stores the user's light/dark theme choice, their usage-analytics choice, a random analytics install ID, and the counts that decide when to ask for a review, all on the device.
 
 **host_permissions (<all_urls>)**
 Required to fetch and analyze external JavaScript files referenced by the current page. The extension needs to read script content from various CDNs and hosting providers.

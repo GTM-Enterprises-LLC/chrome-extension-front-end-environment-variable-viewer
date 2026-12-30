@@ -1,0 +1,21 @@
+name: Suggest a feature
+description: An idea that would make EnvVars more useful.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like EnvVars to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would it help you with?
+      description: The situation or workflow where you'd use it.
+  - type: input
+    id: version
+    attributes:
+      label: EnvVars version
+      description: Filled in when you open this from the extension.
+      placeholder: "3.7.0"

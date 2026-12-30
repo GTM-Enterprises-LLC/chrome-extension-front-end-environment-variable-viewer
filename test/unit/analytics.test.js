@@ -118,6 +118,19 @@ test('sanitizeEvent rejects unknown events, including Object prototype names', (
   });
 });
 
+test('review prompt and feedback events carry only their enums and the ask number', () => {
+  assert.deepEqual(sanitizeEvent('review_prompt', { action: 'review', ask_number: 2, page: 'x' }), {
+    name: 'review_prompt',
+    params: { action: 'review', ask_number: 2 },
+  });
+  for (const action of ['shown', 'problem', 'dismiss']) {
+    assert.deepEqual(sanitizeEvent('review_prompt', { action }).params, { action });
+  }
+  assert.deepEqual(sanitizeEvent('review_prompt', { action: 'rated 5 stars', ask_number: -1 }).params, {});
+  assert.deepEqual(sanitizeEvent('outbound_click', { target: 'feedback' }).params, { target: 'feedback' });
+  assert.deepEqual(sanitizeEvent('outbound_click', { target: 'https://github.com' }).params, {});
+});
+
 test('an unknown event is not sent', async () => {
   const { analytics, calls } = setup();
   assert.equal(await analytics.track('page_url_visited', { url: 'https://example.com' }), false);
