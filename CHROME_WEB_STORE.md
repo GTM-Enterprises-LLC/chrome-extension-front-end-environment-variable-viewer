@@ -67,10 +67,9 @@ Detect exposed environment variables and hardcoded secrets in React, Vue, Angula
 
 ### 🛡️ Security & Privacy
 
-- **No data collection**: All processing happens locally in your browser
-- **No external requests**: Extension only reads JavaScript from the current page
+- **Page data stays local**: Variable names, values, URLs and script contents are processed in your browser and never sent anywhere
+- **Anonymous usage stats**: Counts of scans and feature use help improve the extension. Turn it off any time with the "Anonymous usage stats" checkbox in the popup
 - **Open source**: Full source code available on GitHub
-- **Offline capable**: Works without internet connection
 
 ### 📸 Perfect For
 
@@ -94,9 +93,13 @@ Clean, modern interface with:
 - Export to JSON or .env format for reports
 - Responsive design that fits your workflow
 
-### 🔄 Recent Updates (v3.5.0)
+### 🔄 Recent Updates (v3.6.0)
 
-**New in v3.5.0:**
+**New in v3.6.0:**
+- Anonymous, opt-out usage statistics to guide future improvements (no page data is ever sent)
+- Stability and release-process improvements
+
+**v3.5.0:**
 - Minor stability improvements and bug fixes
 
 **v3.4.0:**
@@ -163,7 +166,7 @@ https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-va
 ### 🏗️ Technical Details
 
 - **Manifest Version**: 3 (latest Chrome extension standard)
-- **Permissions**: activeTab, scripting, host_permissions
+- **Permissions**: activeTab, scripting, storage, host_permissions
 - **Detection Patterns**: 21+ regex patterns for comprehensive coverage
 - **Performance**: Optimized to limit script scanning (max 10 files)
 - **Size**: Lightweight extension, minimal resource usage
@@ -211,7 +214,7 @@ https://gtmenterprisesllc.com/support
 (Alternative: https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues)
 
 ## Version
-3.5.0
+3.6.0
 
 ## Permissions Justification
 
@@ -221,8 +224,26 @@ Required to read the current page's JavaScript content and extract environment v
 **scripting**
 Required to inject content scripts that scan the page's JavaScript bundles for environment variables and secrets.
 
+**storage**
+Stores the user's light/dark theme choice, their usage-analytics choice, and a random analytics install ID on the device.
+
 **host_permissions (<all_urls>)**
 Required to fetch and analyze external JavaScript files referenced by the current page. The extension needs to read script content from various CDNs and hosting providers.
+
+## Privacy Practices Tab (Developer Dashboard)
+
+**Remote code:** No, I am not using remote code. (Analytics events are sent as JSON to Google Analytics with `fetch`; no code is downloaded.)
+
+**Data usage — what to declare:**
+- ☑ **User activity** — the extension records which of its own buttons, tabs and filters are used, as anonymous counts.
+- Leave every other category unchecked. Page URLs (web history), page content, variable names and values are never collected or sent; scan results are sent only as counts.
+
+**Certify all three:**
+- I do not sell or transfer user data to third parties, outside of the approved use cases
+- I do not use or transfer user data for purposes that are unrelated to my item's single purpose
+- I do not use or transfer user data to determine creditworthiness or for lending purposes
+
+**Privacy policy URL:** must describe the usage analytics (PRIVACY_POLICY.md, docs/privacy.html and PRIVACY_POLICY_WEB.html do as of 3.6.0). Update the copy hosted at gtmenterprisesllc.com before submitting 3.6.0.
 
 ## Keywords (separate with commas)
 environment variables, env vars, secrets detection, security audit, react, vue, angular, svelte, nextjs, vite, webpack, api keys, aws keys, developer tools, security, code review, frontend security
@@ -307,7 +328,7 @@ EnvVars fills a critical gap in frontend security tooling. While backend secrets
 
 ### Monetization
 
-Free and open source. No ads, no tracking, no premium features.
+Free and open source. No ads and no premium features. Anonymous, opt-out usage statistics only (see the privacy policy).
 
 ### Update Frequency
 
@@ -382,7 +403,7 @@ Regular updates to support new frameworks and improve detection patterns. See CH
 
 1. Monitor Chrome Web Store reviews
 2. Respond to user feedback on GitHub Issues
-3. Track installation metrics
+3. Track installs and uninstalls in the Developer Dashboard, and feature usage in Google Analytics (see ANALYTICS.md)
 4. Plan next version features based on feedback
 5. Update screenshots as UI evolves
 

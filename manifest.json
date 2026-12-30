@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
   "name": "EnvVars",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "description": "Detect exposed environment variables and hardcoded secrets in React, Vue, Angular, Svelte, Next.js, and other frontend frameworks.",
   "permissions": [
     "activeTab",
-    "scripting","storage"
+    "scripting",
+    "storage"
   ],
   "action": {
     "default_popup": "popup.html",
@@ -18,6 +19,9 @@
   "host_permissions": [
     "<all_urls>"
   ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "icons": {
     "16": "icon16.png",
     "48": "icon48.png",

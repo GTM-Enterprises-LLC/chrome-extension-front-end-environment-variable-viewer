@@ -1,54 +1,79 @@
 # Privacy Policy for EnvVars Chrome Extension
 
-**Last Updated: January 15, 2026**
-**Version: 3.4.0**
+**Last Updated: December 30, 2026**
+**Version: 3.6.0**
 
 ## Overview
 
-EnvVars ("the Extension") is a browser extension developed by GTM Enterprises LLC that helps developers view environment variables from frontend JavaScript frameworks. This privacy policy explains how the Extension handles user data.
+EnvVars ("the Extension") is a browser extension developed by GTM Enterprises LLC that helps developers detect environment variables and hardcoded secrets exposed in frontend JavaScript. This privacy policy explains what the Extension reads, what it stores on your device, and what it sends.
 
-## Data Collection
+## Page Data the Extension Reads
 
-### What We Collect
+When you click the extension icon, the Extension reads the following from the active tab:
 
-The Extension reads the following data from web pages you visit **only when you click the extension icon**:
+- **JavaScript environment variables** exposed by frontend frameworks (React, Vite, Next.js, Vue, Nuxt, Gatsby, Angular, Svelte, etc.)
+- **Script content** loaded by the page, to detect bundled environment variables and hardcoded secrets
+- **Framework configuration objects** (e.g., `window.__NEXT_DATA__`, `window.__NUXT__`)
 
-- **JavaScript environment variables** exposed by frontend frameworks (React, Vite, Next.js, Vue, Nuxt, Gatsby, etc.)
-- **Script content** on the active page to detect bundled environment variable patterns
-- **Framework-specific configuration objects** (e.g., `window.__NEXT_DATA__`, `window.__NUXT__`)
+This page data is processed locally in your browser, shown only in the extension popup, and discarded when the popup closes. **It is never stored and never sent anywhere**, including to us and to Google Analytics.
 
-### What We Do NOT Collect
+## Usage Analytics
 
-- ❌ Personal information (name, email, address)
-- ❌ Browsing history or web activity
-- ❌ Passwords or authentication credentials
-- ❌ Financial or payment information
-- ❌ Location data
-- ❌ Health information
-- ❌ Any data from pages you don't explicitly activate the extension on
+The Extension sends anonymous usage statistics to Google Analytics so we can see which features are used and where the Extension fails. This is **on by default**, and you can turn it off at any time (see [Turning Analytics Off](#turning-analytics-off)).
 
-## Data Storage
+### What Is Sent
 
-- **No data is stored** by the Extension
-- **No data is transmitted** to external servers
-- All processing happens locally in your browser
-- Environment variable data is displayed only in the extension popup and is discarded when the popup closes
+- **Scan results, as numbers and categories:** how many variables and suspected secrets were found, how many scripts were scanned, how long the scan took, which framework the detected variables suggest (for example "react"), and, if the scan failed, a category such as "restricted page".
+- **Feature use:** which tab, filter, search box, copy or export button, theme, donate link or website link you used. Searches are counted; the search text is not sent.
+- **Install and update events**, with the previous version number on update.
+- **With every event:** the extension version, a random install ID, and a session ID based on the time.
+
+### What Is Never Sent
+
+- ❌ Page URLs, hostnames, titles or content
+- ❌ Environment variable names or values, or detected secrets
+- ❌ Search terms or script contents
+- ❌ Your name, email address or any account information
+
+Every event and parameter the Extension can send is listed in [`analytics.js`](https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/blob/main/analytics.js). Anything not on that list is dropped before sending.
+
+### Identifiers
+
+The install ID is a random value created the first time analytics runs. It is not linked to your Google account or any other account. Turning analytics off deletes it, and turning analytics back on creates a new one.
+
+### Google Analytics
+
+Events are sent to Google Analytics 4 with Google's Measurement Protocol. Like any web request, they reach Google from your IP address; the Extension does not put location or IP data in the events. Every event marks ad personalization and ad user data as denied (`ad_personalization` and `ad_user_data` set to `DENIED`). Google processes this data under the [Google Privacy Policy](https://policies.google.com/privacy). Google Analytics keeps event-level data for at most 14 months; aggregated reports, such as daily totals, may be kept longer.
+
+### Turning Analytics Off
+
+Uncheck **Anonymous usage stats** at the bottom of the extension popup. The Extension stops sending events immediately, deletes the install ID, and remembers your choice. Events sent before you turned it off stay in Google Analytics until they expire. Builds without analytics credentials, such as one you build yourself from the source code, never send events.
+
+## Data Stored on Your Device
+
+The Extension keeps these values in Chrome's extension storage on your device:
+
+- Your light/dark theme choice
+- Your analytics choice
+- The random analytics install ID (only while analytics is on) and the current analytics session
+
+## Other Network Requests
+
+- **The page's scripts:** to scan bundled code, the Extension downloads the JavaScript files the active page loads (and, for Next.js sites, their source maps) from the same servers the page loaded them from.
+- **Popup fonts and logo:** the popup loads its fonts from Google Fonts and the GTM Enterprises logo from gtmenterprisesllc.com. These requests contain no page data.
 
 ## Data Sharing
 
-We do not sell, trade, or transfer any user data to third parties. The Extension operates entirely offline and locally.
+We do not sell, trade, or transfer user data. The only data that leaves your browser for a service we use is the anonymous usage statistics described above, which Google Analytics processes on our behalf. The use of information received from the Extension adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.
 
 ## Permissions Explained
 
 | Permission | Why It's Needed |
 |------------|-----------------|
 | `activeTab` | To access the current page when you click the extension icon |
-| `scripting` | To inject a content script that reads environment variables from the page |
-| `<all_urls>` | To work on any website where developers need to inspect environment variables |
-
-## Third-Party Services
-
-The Extension does not integrate with any third-party analytics, advertising, or tracking services.
+| `scripting` | To inject a script that reads environment variables from the page |
+| `storage` | To remember your theme and analytics choices and the analytics install ID |
+| `<all_urls>` | To work on any website and download the page's JavaScript files for scanning |
 
 ## Development and Testing
 
@@ -72,7 +97,7 @@ We may update this privacy policy from time to time. Changes will be posted to t
 If you have questions about this privacy policy or the Extension's data practices, please:
 
 - **Open an issue** on our GitHub repository: https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues
-- **Email**: [Your email address]
+- **Email**: support@gtmenterprisesllc.com
 
 ## Consent
 

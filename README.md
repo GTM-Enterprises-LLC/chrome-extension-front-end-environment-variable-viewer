@@ -66,13 +66,15 @@ Coming soon! The extension will be available on the Chrome Web Store.
    - Select the extension folder
    - The extension icon should appear in your toolbar
 
-### Method 3: Pack and Install
+Unpacked builds from the repository never send usage analytics: the credentials are only added by the release build.
 
-1. In Chrome Extensions page with Developer mode enabled
-2. Click "Pack extension"
-3. Select the extension folder as the extension root
-4. Click "Pack Extension" to create a .crx file
-5. Drag and drop the .crx file onto the Extensions page
+### Method 3: Build the Release Package
+
+```bash
+npm run package -- --no-analytics   # dist/envvars-<version>.zip, analytics off
+```
+
+Unzip it and load the folder with "Load unpacked". See [RELEASING.md](./RELEASING.md) for building and publishing real releases.
 
 ## 📖 Usage
 
@@ -134,11 +136,10 @@ The extension detects 21 secret patterns including:
 
 ## 🛡️ Security & Privacy
 
-- ✅ **No data collection**: All processing happens locally in your browser
-- ✅ **No external requests**: Extension only reads JavaScript from the current page
+- ✅ **Page data stays local**: Variable names, values, URLs and script contents are processed in your browser and never sent anywhere
+- ✅ **Anonymous, opt-out usage stats**: Counts of scans and feature use go to Google Analytics; uncheck "Anonymous usage stats" in the popup footer to turn it off. See [ANALYTICS.md](./ANALYTICS.md) for the full event list
 - ✅ **Open source**: Full source code available on GitHub
-- ✅ **Offline capable**: Works without internet connection
-- ✅ **Minimal permissions**: Only `activeTab` and `scripting` required
+- ✅ **Minimal permissions**: `activeTab`, `scripting` and `storage`
 
 [View Privacy Policy](./PRIVACY_POLICY.md)
 
@@ -147,11 +148,21 @@ The extension detects 21 secret patterns including:
 This extension requires:
 - **activeTab**: To read environment variables from the current tab
 - **scripting**: To inject content scripts that extract variables
+- **storage**: To remember your theme and analytics choices
 - **host_permissions (`<all_urls>`)**: To analyze JavaScript on any website
 
-All permissions are used exclusively for local analysis. No data leaves your browser.
+Page data is analyzed locally and never leaves your browser. The only data sent is the anonymous usage statistics described in the [privacy policy](./PRIVACY_POLICY.md#usage-analytics).
 
 ## 🧪 Testing
+
+### Unit and Analytics Tests
+
+```bash
+npm run test:unit            # analytics, packaging and publishing (no demo apps needed)
+npm run test:e2e:analytics   # loads the packaged extension in Chromium; no data reaches Google
+```
+
+Both run in GitHub Actions on every push and pull request.
 
 ### Automated Testing with Playwright
 
@@ -265,10 +276,18 @@ If you're not seeing any variables:
 
 ```
 chrome-extension-front-end-environment-variable-viewer/
-├── manifest.json              # Extension configuration (v3.4.0)
+├── manifest.json              # Extension configuration
 ├── popup.html                 # Extension popup UI
 ├── popup.css                  # Popup styling
 ├── popup.js                   # Main detection logic (21 patterns)
+├── analytics.js               # Opt-out usage analytics (GA4 Measurement Protocol)
+├── analytics-config.js        # GA credentials (empty in the repo; filled by the release build)
+├── background.js              # Service worker: install/update analytics events
+├── scripts/                   # package.js, publish-cws.js, validate-analytics.js
+├── test/unit/                 # Unit tests (npm run test:unit)
+├── .github/workflows/         # CI and Chrome Web Store release
+├── ANALYTICS.md               # Analytics events and Google Analytics setup
+├── RELEASING.md               # Release process
 ├── icon16.png, icon48.png, icon128.png  # Extension icons
 ├── README.md                  # This file
 ├── CHANGELOG.md               # Version history
@@ -279,7 +298,8 @@ chrome-extension-front-end-environment-variable-viewer/
 ├── playwright.config.js       # Playwright test configuration
 ├── playwright/                # E2E test specs
 │   ├── simple.spec.js         # App availability tests (9 tests)
-│   └── extension.spec.js      # Advanced extension tests
+│   ├── extension.spec.js      # Advanced extension tests
+│   └── analytics.spec.js      # Usage analytics and opt-out in the packaged extension
 ├── cypress.config.js          # Cypress configuration (legacy)
 ├── cypress/                   # Cypress test specs (legacy)
 ├── test-apps/                 # 8 demo applications
@@ -311,6 +331,13 @@ Contributions are welcome! Please:
 MIT License - Feel free to use and modify as needed.
 
 ## 📊 Version History
+
+### v3.6.0 (2026-12-30) - Usage Analytics & Release Automation
+- **Anonymous usage analytics**: Opt-out GA4 events for scans and feature use; never sends page data
+- **Release tooling**: `npm run package`, unit tests, GitHub Actions CI and Chrome Web Store publishing
+
+### v3.5.0 (2026-02-19) - Angular, Next.js Dev Mode & Theme
+- Improved Angular detection, Next.js dev-mode detection, light/dark theme, action footer
 
 ### v3.4.0 (2026-01-13) - Tab Navigation & UI Polish
 - **Tab-Based Navigation**: Separate tabs for Variables and Script Search

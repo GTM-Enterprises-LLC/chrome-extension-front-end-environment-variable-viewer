@@ -611,6 +611,67 @@ let currentFrameworkFilter = '';
 
 const THEME_STORAGE_KEY = 'envViewerTheme';
 
+// Usage analytics (analytics.js). Only schema-approved enums and counts are sent;
+// see ANALYTICS.md. Missing or failing analytics never affects the popup.
+const analytics = window.EnvVarsAnalytics;
+const searchesTracked = new Set();
+
+function trackEvent(name, params) {
+  if (!analytics) return;
+  try {
+    analytics.track(name, params).catch(() => { });
+  } catch (_) { /* analytics must never break the popup */ }
+}
+
+// Counts one search per popup per surface, never the search text.
+function trackSearchOnce(surface) {
+  if (searchesTracked.has(surface)) return;
+  searchesTracked.add(surface);
+  trackEvent('search_used', { surface });
+}
+
+function trackScan(trigger, startedAt, scriptsScanned, error) {
+  if (!analytics) return;
+  const params = {
+    trigger,
+    scripts_scanned: scriptsScanned,
+    duration_ms: Math.round(performance.now() - startedAt)
+  };
+  if (error) {
+    params.result = 'error';
+    params.error_type = analytics.classifyScanError(error);
+  } else {
+    const keys = Object.keys(allEnvVars);
+    Object.assign(params, analytics.detectFramework(allEnvVars), {
+      result: keys.length > 0 ? 'found' : 'none',
+      var_count: keys.length,
+      secret_count: keys.filter(isSecretKey).length
+    });
+  }
+  trackEvent('scan_completed', params);
+}
+
+async function setUpAnalyticsToggle() {
+  const wrap = document.getElementById('analyticsToggleWrap');
+  const toggle = document.getElementById('analyticsToggle');
+  if (!analytics || !wrap || !toggle) return;
+  try {
+    toggle.checked = await analytics.isEnabled();
+  } catch (_) {
+    return;
+  }
+  wrap.classList.remove('hidden');
+  toggle.addEventListener('change', () => {
+    analytics.setEnabled(toggle.checked).catch(() => { });
+  });
+}
+
+function isSecretKey(key) {
+  return key.includes('SECRET') || key.includes('ACCESS_KEY') ||
+    key.includes('UUID_TOKEN') || key.includes('PAYMENT_') ||
+    key.includes('API_KEY');
+}
+
 function applyTheme(theme) {
   const root = document.documentElement;
   root.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
@@ -628,6 +689,10 @@ function applyTheme(theme) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  // Load analytics state now, so a click that closes the popup can still send its event
+  if (analytics) analytics.init();
+  setUpAnalyticsToggle();
+
   // Load saved theme from local storage (persists reliably when popup closes)
   try {
     const { [THEME_STORAGE_KEY]: savedTheme } = await chrome.storage.local.get(THEME_STORAGE_KEY);
@@ -644,16 +709,23 @@ document.addEventListener('DOMContentLoaded', async () => {
     applyTheme(next);
     // Fire-and-forget: write immediately so it persists even if user closes popup right after
     chrome.storage.local.set({ [THEME_STORAGE_KEY]: next }).catch(() => { });
+    trackEvent('theme_changed', { theme: next });
   });
 
-  loadEnvironmentVariables();
+  loadEnvironmentVariables('open');
 
   // Set up event listeners
-  document.getElementById('refreshBtn').addEventListener('click', loadEnvironmentVariables);
+  document.getElementById('refreshBtn').addEventListener('click', () => loadEnvironmentVariables('refresh'));
   document.getElementById('searchInput').addEventListener('input', handleSearch);
   document.getElementById('copyBtn').addEventListener('click', copyAllVariables);
   document.getElementById('exportBtn').addEventListener('click', exportToJson);
   document.getElementById('exportEnvBtn').addEventListener('click', exportToEnv);
+  document.getElementById('donateBtn').addEventListener('click', () => {
+    trackEvent('outbound_click', { target: 'donate' });
+  });
+  document.getElementById('websiteLink').addEventListener('click', () => {
+    trackEvent('outbound_click', { target: 'website' });
+  });
 
   // Event delegation for copy value buttons
   document.getElementById('envVars').addEventListener('click', (e) => {
@@ -661,6 +733,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!btn) return;
     const value = btn.getAttribute('data-value');
     navigator.clipboard.writeText(value).then(() => {
+      trackEvent('copy_value');
       const copyIcon = '<svg class="icon" focusable="false"><use href="#icon-copy"></use></svg>';
       const originalHtml = btn.innerHTML;
       btn.innerHTML = 'Copied';
@@ -685,6 +758,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       frameworkSelect.value = '';
       frameworkSelect.classList.remove('active');
       applyFilters();
+      trackEvent('filter_applied', { filter: currentFilter });
     });
   });
 
@@ -702,10 +776,13 @@ document.addEventListener('DOMContentLoaded', async () => {
       select.classList.remove('active');
     }
     applyFilters();
+    trackEvent('filter_applied', { filter: currentFrameworkFilter || 'all' });
   });
 });
 
-async function loadEnvironmentVariables() {
+async function loadEnvironmentVariables(trigger = 'open') {
+  const scanStartedAt = performance.now();
+  let scriptsScanned = 0;
   showLoading();
 
   try {
@@ -898,15 +975,18 @@ async function loadEnvironmentVariables() {
       }
     }
 
+    scriptsScanned = fetchedScripts.length;
     if (Object.keys(allEnvVars).length > 0) {
       applyFilters();
       showContent();
     } else {
       showNoVars();
     }
+    trackScan(trigger, scanStartedAt, scriptsScanned);
   } catch (error) {
     console.error('Error loading environment variables:', error);
     showError();
+    trackScan(trigger, scanStartedAt, scriptsScanned, error);
   }
 }
 
@@ -1609,9 +1689,7 @@ function applyFilters() {
           includeByCategory = true;
           break;
         case 'secrets':
-          includeByCategory = key.includes('SECRET') || key.includes('ACCESS_KEY') ||
-            key.includes('UUID_TOKEN') || key.includes('PAYMENT_') ||
-            key.includes('API_KEY');
+          includeByCategory = isSecretKey(key);
           break;
         case 'node':
           includeByCategory = key === 'NODE_ENV';
@@ -1634,11 +1712,7 @@ function applyFilters() {
   displayEnvironmentVariables();
 
   // Show warning if secrets detected
-  const hasSecrets = Object.keys(allEnvVars).some(key =>
-    key.includes('SECRET') || key.includes('ACCESS_KEY') ||
-    key.includes('UUID_TOKEN') || key.includes('PAYMENT_') ||
-    key.includes('API_KEY')
-  );
+  const hasSecrets = Object.keys(allEnvVars).some(isSecretKey);
   const warningEl = document.getElementById('secretsWarning');
   if (hasSecrets && warningEl) {
     warningEl.classList.remove('hidden');
@@ -1648,6 +1722,7 @@ function applyFilters() {
 }
 
 function handleSearch() {
+  trackSearchOnce('variables');
   applyFilters();
 }
 
@@ -1705,6 +1780,7 @@ function copyAllVariables() {
     .join('\n');
 
   navigator.clipboard.writeText(text).then(() => {
+    trackEvent('copy_all', { var_count: Object.keys(filteredVars).length });
     const btn = document.getElementById('copyBtn');
     const originalText = btn.textContent;
     btn.textContent = 'Copied!';
@@ -1735,6 +1811,7 @@ function exportToJson() {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+  trackEvent('export_file', { format: 'json', var_count: Object.keys(data).length });
 
   const btn = document.getElementById('exportBtn');
   const originalText = btn.textContent;
@@ -1769,6 +1846,7 @@ function exportToEnv() {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+  trackEvent('export_file', { format: 'env', var_count: Object.keys(filteredVars).length });
 
   const btn = document.getElementById('exportEnvBtn');
   const originalText = btn.textContent;
@@ -1808,6 +1886,7 @@ function showError() {
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const tabName = btn.getAttribute('data-tab');
+    trackEvent('tab_switched', { tab: tabName });
 
     // Update active tab button
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1915,6 +1994,7 @@ document.getElementById('scriptSearchInput').addEventListener('input', (e) => {
     return;
   }
 
+  trackSearchOnce('scripts');
   searchInScripts(searchTerm);
 });
 
