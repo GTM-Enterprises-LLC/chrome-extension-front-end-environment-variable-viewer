@@ -169,42 +169,65 @@
     <main>
         <div class="container">
             <h1>Privacy Policy</h1>
-            <p class="last-updated">Last Updated: December 23, 2025</p>
+            <p class="last-updated">Last Updated: December 30, 2026 · Version 3.6.0</p>
 
             <h2>Overview</h2>
             <p>EnvVars ("the Extension") is a browser extension developed by GTM Enterprises LLC that helps developers view environment variables from frontend JavaScript frameworks. This privacy policy explains how the Extension handles user data.</p>
 
-            <h2>Data Collection</h2>
-            
-            <h3>What We Collect</h3>
-            <p>The Extension reads the following data from web pages you visit <strong>only when you click the extension icon</strong>:</p>
+            <h2>Page Data the Extension Reads</h2>
+            <p>When you click the extension icon, the Extension reads the following from the active tab:</p>
             <ul>
-                <li><strong>JavaScript environment variables</strong> exposed by frontend frameworks (React, Vite, Next.js, Vue, Nuxt, Gatsby, etc.)</li>
-                <li><strong>Script content</strong> on the active page to detect bundled environment variable patterns</li>
-                <li><strong>Framework-specific configuration objects</strong> (e.g., <code>window.__NEXT_DATA__</code>, <code>window.__NUXT__</code>)</li>
+                <li><strong>JavaScript environment variables</strong> exposed by frontend frameworks (React, Vite, Next.js, Vue, Nuxt, Gatsby, Angular, Svelte, etc.)</li>
+                <li><strong>Script content</strong> loaded by the page, to detect bundled environment variables and hardcoded secrets</li>
+                <li><strong>Framework configuration objects</strong> (e.g., <code>window.__NEXT_DATA__</code>, <code>window.__NUXT__</code>)</li>
+            </ul>
+            <p>This page data is processed locally in your browser, shown only in the extension popup, and discarded when the popup closes. <strong>It is never stored and never sent anywhere</strong>, including to us and to Google Analytics.</p>
+
+            <h2 id="usage-analytics">Usage Analytics</h2>
+            <p>The Extension sends anonymous usage statistics to Google Analytics so we can see which features are used and where the Extension fails. This is <strong>on by default</strong>, and you can turn it off at any time (see <a href="#turning-analytics-off">Turning Analytics Off</a>).</p>
+
+            <h3>What Is Sent</h3>
+            <ul>
+                <li><strong>Scan results, as numbers and categories:</strong> how many variables and suspected secrets were found, how many scripts were scanned, how long the scan took, which framework the detected variables suggest (for example "react"), and, if the scan failed, a category such as "restricted page".</li>
+                <li><strong>Feature use:</strong> which tab, filter, search box, copy or export button, theme, donate link or website link you used. Searches are counted; the search text is not sent.</li>
+                <li><strong>Install and update events</strong>, with the previous version number on update.</li>
+                <li><strong>With every event:</strong> the extension version, a random install ID, and a session ID based on the time.</li>
             </ul>
 
-            <h3>What We Do NOT Collect</h3>
+            <h3>What Is Never Sent</h3>
             <ul>
-                <li class="not-collected">❌ Personal information (name, email, address)</li>
-                <li class="not-collected">❌ Browsing history or web activity</li>
-                <li class="not-collected">❌ Passwords or authentication credentials</li>
-                <li class="not-collected">❌ Financial or payment information</li>
-                <li class="not-collected">❌ Location data</li>
-                <li class="not-collected">❌ Health information</li>
-                <li class="not-collected">❌ Any data from pages you don't explicitly activate the extension on</li>
+                <li class="not-collected">❌ Page URLs, hostnames, titles or content</li>
+                <li class="not-collected">❌ Environment variable names or values, or detected secrets</li>
+                <li class="not-collected">❌ Search terms or script contents</li>
+                <li class="not-collected">❌ Your name, email address or any account information</li>
+            </ul>
+            <p>Every event and parameter the Extension can send is listed in <a href="https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/blob/main/analytics.js" target="_blank"><code>analytics.js</code></a>. Anything not on that list is dropped before sending.</p>
+
+            <h3>Identifiers</h3>
+            <p>The install ID is a random value created the first time analytics runs. It is not linked to your Google account or any other account. Turning analytics off deletes it, and turning analytics back on creates a new one.</p>
+
+            <h3>Google Analytics</h3>
+            <p>Events are sent to Google Analytics 4 with Google's Measurement Protocol. Like any web request, they reach Google from your IP address; the Extension does not put location or IP data in the events. Every event marks ad personalization and ad user data as denied (<code>ad_personalization</code> and <code>ad_user_data</code> set to <code>DENIED</code>). Google processes this data under the <a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a>. Google Analytics keeps event-level data for at most 14 months; aggregated reports, such as daily totals, may be kept longer.</p>
+
+            <h3 id="turning-analytics-off">Turning Analytics Off</h3>
+            <p>Uncheck <strong>Anonymous usage stats</strong> at the bottom of the extension popup. The Extension stops sending events immediately, deletes the install ID, and remembers your choice. Events sent before you turned it off stay in Google Analytics until they expire. Builds without analytics credentials, such as one you build yourself from the source code, never send events.</p>
+
+            <h2>Data Stored on Your Device</h2>
+            <p>The Extension keeps these values in Chrome's extension storage on your device:</p>
+            <ul>
+                <li>Your light/dark theme choice</li>
+                <li>Your analytics choice</li>
+                <li>The random analytics install ID (only while analytics is on) and the current analytics session</li>
             </ul>
 
-            <h2>Data Storage</h2>
+            <h2>Other Network Requests</h2>
             <ul>
-                <li><strong>No data is stored</strong> by the Extension</li>
-                <li><strong>No data is transmitted</strong> to external servers</li>
-                <li>All processing happens locally in your browser</li>
-                <li>Environment variable data is displayed only in the extension popup and is discarded when the popup closes</li>
+                <li><strong>The page's scripts:</strong> to scan bundled code, the Extension downloads the JavaScript files the active page loads (and, for Next.js sites, their source maps) from the same servers the page loaded them from.</li>
+                <li><strong>Popup fonts and logo:</strong> the popup loads its fonts from Google Fonts and the GTM Enterprises logo from gtmenterprisesllc.com. These requests contain no page data.</li>
             </ul>
 
             <h2>Data Sharing</h2>
-            <p>We do not sell, trade, or transfer any user data to third parties. The Extension operates entirely offline and locally.</p>
+            <p>We do not sell, trade, or transfer user data. The only data that leaves your browser for a service we use is the anonymous usage statistics described above, which Google Analytics processes on our behalf. The use of information received from the Extension adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
 
             <h2>Permissions Explained</h2>
             <table>
@@ -218,16 +241,20 @@
                 </tr>
                 <tr>
                     <td><code>scripting</code></td>
-                    <td>To inject a content script that reads environment variables from the page</td>
+                    <td>To inject a script that reads environment variables from the page</td>
+                </tr>
+                <tr>
+                    <td><code>storage</code></td>
+                    <td>To remember your theme and analytics choices and the analytics install ID</td>
                 </tr>
                 <tr>
                     <td><code>&lt;all_urls&gt;</code></td>
-                    <td>To work on any website where developers need to inspect environment variables</td>
+                    <td>To work on any website and download the page's JavaScript files for scanning</td>
                 </tr>
             </table>
 
             <h2>Third-Party Services</h2>
-            <p>The Extension does not integrate with any third-party analytics, advertising, or tracking services.</p>
+            <p>The Extension uses Google Analytics for the anonymous usage statistics described above. It does not use any advertising or other tracking services.</p>
 
             <h2>Open Source</h2>
             <p>This extension is open source. You can review the complete source code at:<br>
@@ -240,6 +267,7 @@
             <p>If you have questions about this privacy policy or the Extension's data practices, please:</p>
             <ul>
                 <li><strong>Open an issue</strong> on our <a href="https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues" target="_blank">GitHub repository</a></li>
+                <li><strong>Email:</strong> <a href="mailto:support@gtmenterprisesllc.com">support@gtmenterprisesllc.com</a></li>
             </ul>
 
             <h2>Consent</h2>
@@ -249,7 +277,7 @@
 
     <footer>
         <div class="container">
-            <p class="copyright">© 2025 GTM Enterprises LLC. All rights reserved.</p>
+            <p class="copyright">© 2026 GTM Enterprises LLC. All rights reserved.</p>
         </div>
     </footer>
 </body>

@@ -2,6 +2,39 @@
 
 All notable changes to the EnvVars Chrome Extension will be documented in this file.
 
+## [3.6.0] - 2026-12-30
+
+### 📊 Anonymous Usage Analytics (opt-out)
+
+- Added anonymous feature-usage analytics through Google Analytics 4 (Measurement Protocol). It is on by default.
+- An "Anonymous usage stats" checkbox in the popup footer turns it off. Turning it off deletes the random install ID and stops all sending.
+- Sends only counts and fixed categories: scan results (variable and secret counts, detected framework, scripts scanned, duration, error category), which tabs, filters, searches, copy and export actions are used, theme changes, donate and website link clicks, and install and update events.
+- Never sends page URLs, hostnames, variable names, variable values, search terms or script contents. Every event and parameter is declared in `analytics.js`, and anything else is dropped before sending.
+- Ad personalization and ad user data are sent as denied.
+- Added a background service worker that reports installs and version updates.
+- Updated the privacy policy and store listing to describe the analytics.
+
+### 🚀 Release Tooling
+
+- `npm run package` builds `dist/envvars-<version>.zip` from the runtime files only and writes the GA credentials into the build. It refuses to build if `manifest.json`, `package.json` and this changelog disagree on the version, or if the package is missing a referenced file.
+- `npm run analytics:validate` checks every event against Google's validation endpoint.
+- `npm run test:unit` runs unit tests for analytics, packaging and publishing without the demo apps.
+- `npm run test:e2e:analytics` loads the packaged extension in Chromium and checks the events, the opt-out, and that no page data is sent.
+- GitHub Actions: CI on every push and pull request, and a tag-triggered release that uploads to the Chrome Web Store and creates a GitHub release.
+
+### 🔧 Other
+
+- Synced the `package.json` version with `manifest.json`.
+- Consolidated the hardcoded-secret key check, which was duplicated, into one helper.
+
+## [3.5.0] - 2026-02-19
+
+- Improved Angular environment variable detection.
+- Added Next.js development-mode detection.
+- Added a light/dark theme toggle and refreshed the popup UI.
+- Moved Copy All, Export JSON and Export .env into a fixed action footer, and added a donation link.
+- Fixed a syntax error in the bundled-script scanner.
+
 ## [3.4.0] - 2026-01-13
 
 ### 🎨 UI/UX Improvements
