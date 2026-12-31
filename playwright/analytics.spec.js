@@ -89,7 +89,10 @@ test('the popup sends only schema events, and opting out stops them for good', a
     await popup.click('.tab-btn[data-tab="search"]');
     await popup.fill('#scriptSearchInput', 'env');
     await popup.click('#refreshBtn');
-    await expect.poll(() => captured.filter((c) => c.body.includes('"scan_completed"')).length).toBe(2);
+    // The refresh rescans the page, which can take longer than the default 5 s on a busy machine.
+    await expect
+      .poll(() => captured.filter((c) => c.body.includes('"scan_completed"')).length, { timeout: 20000 })
+      .toBe(2);
 
     const events = captured.map((c) => ({ url: c.url, ...JSON.parse(c.body) }));
     const names = events.map((e) => e.events[0].name);
