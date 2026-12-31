@@ -135,7 +135,7 @@ Clean, modern interface with:
 - 21+ detection patterns
 
 **Quality Assurance:**
-- Comprehensive Playwright E2E test suite (9 passing tests)
+- Unit tests and Playwright end-to-end tests run on every change
 - Automated testing for all 8 frameworks
 - Docker-based testing infrastructure
 - Well-tested and production-ready
@@ -156,8 +156,8 @@ Ensure your application meets security standards by verifying no API keys, token
 
 ### 🐛 Report Issues
 
-Found a bug or have a feature request? Report it on GitHub:
-https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues
+Found a bug or have a feature request? Click the feedback button in the popup header, or report it on GitHub:
+https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues/new/choose
 
 ### 💡 Tips
 
@@ -191,7 +191,7 @@ Unlike manual inspection of JavaScript files, EnvVars:
 - **Report Issues**: https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues
 - **Developer Website**: https://gtmenterprisesllc.com
 - **Privacy Policy**: https://gtmenterprisesllc.com/privacy-policy-envvars
-- **Support**: https://gtmenterprisesllc.com/support
+- **Contact**: https://gtmenterprisesllc.com/contact
 
 Full documentation, testing guide, and demo applications available in the GitHub repository.
 
@@ -213,9 +213,9 @@ https://gtmenterprisesllc.com/privacy-policy-envvars
 (Alternative: https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/blob/main/PRIVACY_POLICY.md)
 
 ## Support URL
-https://gtmenterprisesllc.com/support
+https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues/new/choose
 
-(Alternative: https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues)
+(Alternative: https://gtmenterprisesllc.com/contact)
 
 ## Version
 3.7.0
@@ -355,7 +355,7 @@ Regular updates to support new frameworks and improve detection patterns. See CH
 4. **Optional**: Create and upload promotional tiles
 5. **Set up external links**:
    - Privacy Policy: https://gtmenterprisesllc.com/privacy-policy-envvars
-   - Support URL: https://gtmenterprisesllc.com/support
+   - Support URL: https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues/new/choose
    - Developer Website: https://gtmenterprisesllc.com
    - Ensure all URLs are accessible before submission
 6. **Review privacy policy** link is working
@@ -371,7 +371,7 @@ Regular updates to support new frameworks and improve detection patterns. See CH
 
 ### External Links Setup
 - [ ] Privacy policy hosted at https://gtmenterprisesllc.com/privacy-policy-envvars
-- [ ] Support page accessible at https://gtmenterprisesllc.com/support
+- [ ] Support URL (GitHub issue forms) accessible at https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues/new/choose
 - [ ] Developer website accessible at https://gtmenterprisesllc.com
 - [ ] GitHub repository is public and accessible
 - [ ] GitHub issues page working
@@ -427,7 +427,7 @@ Visit https://gtmenterprisesllc.com to explore our other developer tools and sol
 - **Website**: https://gtmenterprisesllc.com
 - **Email**: support@gtmenterprisesllc.com
 - **GitHub**: https://github.com/GTM-Enterprises-LLC
-- **Support**: https://gtmenterprisesllc.com/support
+- **Contact form**: https://gtmenterprisesllc.com/contact
 
 ### Contributing
 EnvVars is open source! We welcome contributions from the community. Visit our GitHub repository to contribute, report issues, or suggest features.
