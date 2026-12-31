@@ -40,7 +40,9 @@ jobs:
   # Loads the packaged extension in Chromium and checks the analytics events and opt-out.
   # Requests to Google Analytics are intercepted; nothing is sent.
   analytics-e2e:
-    runs-on: ubuntu-latest
+    # ubuntu-latest is Ubuntu 26.04, where Playwright 1.57 cannot install Chromium
+    # (support arrived in 1.61). Drop this pin after upgrading @playwright/test.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
