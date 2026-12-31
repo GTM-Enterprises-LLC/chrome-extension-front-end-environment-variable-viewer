@@ -191,6 +191,7 @@ Unlike manual inspection of JavaScript files, EnvVars:
 - **Report Issues**: https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues
 - **Developer Website**: https://gtmenterprisesllc.com
 - **Privacy Policy**: https://gtmenterprisesllc.com/privacy-policy-envvars
+- **Support**: https://gtmenterprisesllc.com/support
 - **Contact**: https://gtmenterprisesllc.com/contact
 
 Full documentation, testing guide, and demo applications available in the GitHub repository.
@@ -213,9 +214,9 @@ https://gtmenterprisesllc.com/privacy-policy-envvars
 (Alternative: https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/blob/main/PRIVACY_POLICY.md)
 
 ## Support URL
-https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues/new/choose
+https://gtmenterprisesllc.com/support
 
-(Alternative: https://gtmenterprisesllc.com/contact)
+(Alternative: https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues/new/choose)
 
 ## Version
 3.7.0
@@ -355,7 +356,7 @@ Regular updates to support new frameworks and improve detection patterns. See CH
 4. **Optional**: Create and upload promotional tiles
 5. **Set up external links**:
    - Privacy Policy: https://gtmenterprisesllc.com/privacy-policy-envvars
-   - Support URL: https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues/new/choose
+   - Support URL: https://gtmenterprisesllc.com/support
    - Developer Website: https://gtmenterprisesllc.com
    - Ensure all URLs are accessible before submission
 6. **Review privacy policy** link is working
@@ -371,7 +372,7 @@ Regular updates to support new frameworks and improve detection patterns. See CH
 
 ### External Links Setup
 - [ ] Privacy policy hosted at https://gtmenterprisesllc.com/privacy-policy-envvars
-- [ ] Support URL (GitHub issue forms) accessible at https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues/new/choose
+- [ ] Support page accessible at https://gtmenterprisesllc.com/support
 - [ ] Developer website accessible at https://gtmenterprisesllc.com
 - [ ] GitHub repository is public and accessible
 - [ ] GitHub issues page working
@@ -427,6 +428,7 @@ Visit https://gtmenterprisesllc.com to explore our other developer tools and sol
 - **Website**: https://gtmenterprisesllc.com
 - **Email**: support@gtmenterprisesllc.com
 - **GitHub**: https://github.com/GTM-Enterprises-LLC
+- **Support**: https://gtmenterprisesllc.com/support
 - **Contact form**: https://gtmenterprisesllc.com/contact
 
 ### Contributing
