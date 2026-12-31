@@ -148,7 +148,7 @@ The extension detects 21 secret patterns including:
 This extension requires:
 - **activeTab**: To read environment variables from the current tab
 - **scripting**: To inject content scripts that extract variables
-- **storage**: To remember your theme and analytics choices
+- **storage**: To remember your theme and analytics choices, and when to ask for a review
 - **host_permissions (`<all_urls>`)**: To analyze JavaScript on any website
 
 Page data is analyzed locally and never leaves your browser. The only data sent is the anonymous usage statistics described in the [privacy policy](./PRIVACY_POLICY.md#usage-analytics).
@@ -158,8 +158,8 @@ Page data is analyzed locally and never leaves your browser. The only data sent 
 ### Unit and Analytics Tests
 
 ```bash
-npm run test:unit            # analytics, packaging and publishing (no demo apps needed)
-npm run test:e2e:analytics   # loads the packaged extension in Chromium; no data reaches Google
+npm run test:unit            # analytics, feedback, packaging and publishing (no demo apps needed)
+npm run test:e2e:analytics   # loads the packaged extension in Chromium: analytics, opt-out, feedback and the review request; no data reaches Google
 ```
 
 Both run in GitHub Actions on every push and pull request.
@@ -282,10 +282,12 @@ chrome-extension-front-end-environment-variable-viewer/
 ├── popup.js                   # Main detection logic (21 patterns)
 ├── analytics.js               # Opt-out usage analytics (GA4 Measurement Protocol)
 ├── analytics-config.js        # GA credentials (empty in the repo; filled by the release build)
-├── background.js              # Service worker: install/update analytics events
+├── background.js              # Service worker: install/update analytics events, uninstall survey
+├── feedback.js                # Feedback links and the occasional review request
 ├── scripts/                   # package.js, publish-cws.js, validate-analytics.js
 ├── test/unit/                 # Unit tests (npm run test:unit)
 ├── .github/workflows/         # CI and Chrome Web Store release
+├── .github/ISSUE_TEMPLATE/    # "Report a problem" and "Suggest a feature" issue forms
 ├── ANALYTICS.md               # Analytics events and Google Analytics setup
 ├── RELEASING.md               # Release process
 ├── icon16.png, icon48.png, icon128.png  # Extension icons
@@ -299,7 +301,9 @@ chrome-extension-front-end-environment-variable-viewer/
 ├── playwright/                # E2E test specs
 │   ├── simple.spec.js         # App availability tests (9 tests)
 │   ├── extension.spec.js      # Advanced extension tests
-│   └── analytics.spec.js      # Usage analytics and opt-out in the packaged extension
+│   ├── analytics.spec.js      # Usage analytics and opt-out in the packaged extension
+│   ├── feedback.spec.js       # Feedback button and review request in the packaged extension
+│   └── support/               # Shared setup for the packaged-extension specs
 ├── cypress.config.js          # Cypress configuration (legacy)
 ├── cypress/                   # Cypress test specs (legacy)
 ├── test-apps/                 # 8 demo applications
@@ -317,7 +321,7 @@ Contributions are welcome! Please:
 3. Add tests for new detection patterns
 4. Submit a pull request
 
-[Report Issues on GitHub](https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues)
+To report a problem or suggest a feature, click the speech-bubble button in the popup header (it fills in your version), or [open an issue on GitHub](https://github.com/GTM-Enterprises-LLC/chrome-extension-front-end-environment-variable-viewer/issues/new/choose). Issues are public, so don't paste secret values.
 
 ## ⚠️ Known Limitations
 
@@ -331,6 +335,10 @@ Contributions are welcome! Please:
 MIT License - Feel free to use and modify as needed.
 
 ## 📊 Version History
+
+### v3.7.0 (2026-12-30) - Feedback & Reviews
+- **Feedback button** in the popup header, opening GitHub issue forms with the version filled in
+- **Occasional review request**: at most twice, only after the extension has worked for you on several days
 
 ### v3.6.0 (2026-12-30) - Usage Analytics & Release Automation
 - **Anonymous usage analytics**: Opt-out GA4 events for scans and feature use; never sends page data

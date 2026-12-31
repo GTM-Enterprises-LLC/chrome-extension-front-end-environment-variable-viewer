@@ -1,7 +1,7 @@
 # Privacy Policy for EnvVars Chrome Extension
 
 **Last Updated: December 30, 2026**
-**Version: 3.6.0**
+**Version: 3.7.0**
 
 ## Overview
 
@@ -24,7 +24,8 @@ The Extension sends anonymous usage statistics to Google Analytics so we can see
 ### What Is Sent
 
 - **Scan results, as numbers and categories:** how many variables and suspected secrets were found, how many scripts were scanned, how long the scan took, which framework the detected variables suggest (for example "react"), and, if the scan failed, a category such as "restricted page".
-- **Feature use:** which tab, filter, search box, copy or export button, theme, donate link or website link you used. Searches are counted; the search text is not sent.
+- **Feature use:** which tab, filter, search box, copy or export button, theme, donate link, website link or feedback link you used. Searches are counted; the search text is not sent.
+- **Review requests:** if the Extension asks you for a Chrome Web Store review, that it asked, whether it was the first or second time, and whether you chose to leave a review, report a problem or close the request. Reviews and GitHub issues are written on those sites, under their own privacy policies; the Extension does not see or send what you write there.
 - **Install and update events**, with the previous version number on update.
 - **With every event:** the extension version, a random install ID, and a session ID based on the time.
 
@@ -56,6 +57,7 @@ The Extension keeps these values in Chrome's extension storage on your device:
 - Your light/dark theme choice
 - Your analytics choice
 - The random analytics install ID (only while analytics is on) and the current analytics session
+- Counts that decide when to ask for a review: when the Extension first ran, how many scans found variables and on how many days, how many times it has asked, and whether you answered. These never leave your device.
 
 ## Other Network Requests
 
@@ -72,7 +74,7 @@ We do not sell, trade, or transfer user data. The only data that leaves your bro
 |------------|-----------------|
 | `activeTab` | To access the current page when you click the extension icon |
 | `scripting` | To inject a script that reads environment variables from the page |
-| `storage` | To remember your theme and analytics choices and the analytics install ID |
+| `storage` | To remember your theme and analytics choices, the analytics install ID, and when to ask for a review |
 | `<all_urls>` | To work on any website and download the page's JavaScript files for scanning |
 
 ## Development and Testing

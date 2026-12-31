@@ -616,6 +616,35 @@ const THEME_STORAGE_KEY = 'envViewerTheme';
 const analytics = window.EnvVarsAnalytics;
 const searchesTracked = new Set();
 
+// Feedback links and the rare review request (feedback.js).
+const feedback = window.EnvVarsFeedback;
+let reviewAsk = 0;
+
+function setUpFeedbackLinks() {
+  if (!feedback) return;
+  const version = chrome.runtime.getManifest().version;
+  document.getElementById('feedbackLink').href = feedback.feedbackUrl(version);
+  document.getElementById('reviewLink').href = feedback.reviewUrl(chrome.runtime.id);
+  document.getElementById('reviewProblemLink').href = feedback.bugReportUrl(version);
+}
+
+// Counts the scan, and shows the review request on the rare scan where one is due.
+function checkReviewPrompt(found) {
+  if (!feedback) return;
+  feedback.reviewPrompt.onScan(found).then((ask) => {
+    if (!ask) return;
+    reviewAsk = ask;
+    document.getElementById('reviewBanner').classList.remove('hidden');
+    trackEvent('review_prompt', { action: 'shown', ask_number: ask });
+  }).catch(() => { });
+}
+
+function answerReviewPrompt(action) {
+  document.getElementById('reviewBanner').classList.add('hidden');
+  if (action !== 'dismiss' && feedback) feedback.reviewPrompt.answer();
+  trackEvent('review_prompt', { action, ask_number: reviewAsk });
+}
+
 function trackEvent(name, params) {
   if (!analytics) return;
   try {
@@ -692,6 +721,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Load analytics state now, so a click that closes the popup can still send its event
   if (analytics) analytics.init();
   setUpAnalyticsToggle();
+  setUpFeedbackLinks();
 
   // Load saved theme from local storage (persists reliably when popup closes)
   try {
@@ -726,6 +756,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('websiteLink').addEventListener('click', () => {
     trackEvent('outbound_click', { target: 'website' });
   });
+  document.getElementById('feedbackLink').addEventListener('click', () => {
+    trackEvent('outbound_click', { target: 'feedback' });
+  });
+  document.getElementById('reviewLink').addEventListener('click', () => answerReviewPrompt('review'));
+  document.getElementById('reviewProblemLink').addEventListener('click', () => answerReviewPrompt('problem'));
+  document.getElementById('reviewDismiss').addEventListener('click', () => answerReviewPrompt('dismiss'));
 
   // Event delegation for copy value buttons
   document.getElementById('envVars').addEventListener('click', (e) => {
@@ -983,10 +1019,12 @@ async function loadEnvironmentVariables(trigger = 'open') {
       showNoVars();
     }
     trackScan(trigger, scanStartedAt, scriptsScanned);
+    checkReviewPrompt(Object.keys(allEnvVars).length > 0);
   } catch (error) {
     console.error('Error loading environment variables:', error);
     showError();
     trackScan(trigger, scanStartedAt, scriptsScanned, error);
+    checkReviewPrompt(false);
   }
 }
 

@@ -78,6 +78,15 @@ Then delete the downloaded key file. To approve every upload by hand, add yourse
 2. Update the **Privacy practices** tab as described in [CHROME_WEB_STORE.md → Privacy Practices Tab](CHROME_WEB_STORE.md#privacy-practices-tab-developer-dashboard): declare **User activity**, add the `storage` permission justification, and re-certify.
 3. Update the store description's Security & Privacy section from `CHROME_WEB_STORE.md`.
 
+## Before Releasing 3.7.0
+
+3.7.0 adds the review request and its `review_prompt` event, so before pushing the tag:
+
+1. Update the hosted privacy policy again to match `PRIVACY_POLICY.md` (new "Review requests" item and on-device counts).
+2. Update the `storage` justification on the **Privacy practices** tab from `CHROME_WEB_STORE.md`. No new data type needs declaring; it is still **User activity**.
+3. Register `action` and `ask_number` as event-scoped custom dimensions in Google Analytics (see [ANALYTICS.md](ANALYTICS.md#google-analytics-setup-one-time)).
+4. Merge to `main` first: GitHub only offers the issue forms from the default branch, and the popup's Feedback button points at them.
+
 ## Releasing by Hand
 
 ```bash

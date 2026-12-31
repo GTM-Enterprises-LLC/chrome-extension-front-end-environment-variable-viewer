@@ -2,6 +2,22 @@
 
 All notable changes to the EnvVars Chrome Extension will be documented in this file.
 
+## [3.7.0] - 2026-12-30
+
+### 💬 Feedback and Reviews
+
+- Added a **Feedback** button (speech bubble) to the popup header. It opens GitHub's issue chooser with the extension version filled in.
+- Added GitHub issue forms for reporting a problem and suggesting a feature. The problem form reminds people not to paste secret values, because issues are public.
+- Added a rare request for a Chrome Web Store review, as a one-line banner under the header. It appears only after a scan that found variables, at least 7 days after the extension first ran, and after at least 5 such scans on 3 different days. It asks at most twice, 90 days apart, and never again after "Leave a review" or "Report a problem". "Report a problem" is offered alongside the review link every time. The counts stay on your device.
+- Added the analytics event `review_prompt` (shown, review, problem or dismiss, and whether it was the first or second ask), and a `feedback` target for `outbound_click`.
+- Added an optional uninstall survey, off until `UNINSTALL_SURVEY_URL` is set in `feedback.js`.
+- Updated the privacy policy and store listing to cover the review request and its on-device counts.
+
+### 🧪 Tests
+
+- Unit tests for the review request rules, the feedback links and the uninstall survey URL.
+- `npm run test:e2e:analytics` also runs `playwright/feedback.spec.js`, which checks the banner, its links, and that it stops after an answer or a second ask.
+
 ## [3.6.0] - 2026-12-30
 
 ### 📊 Anonymous Usage Analytics (opt-out)

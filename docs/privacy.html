@@ -169,7 +169,7 @@
     <main>
         <div class="container">
             <h1>Privacy Policy</h1>
-            <p class="last-updated">Last Updated: December 30, 2026 · Version 3.6.0</p>
+            <p class="last-updated">Last Updated: December 30, 2026 · Version 3.7.0</p>
 
             <h2>Overview</h2>
             <p>EnvVars ("the Extension") is a browser extension developed by GTM Enterprises LLC that helps developers view environment variables from frontend JavaScript frameworks. This privacy policy explains how the Extension handles user data.</p>
@@ -189,7 +189,8 @@
             <h3>What Is Sent</h3>
             <ul>
                 <li><strong>Scan results, as numbers and categories:</strong> how many variables and suspected secrets were found, how many scripts were scanned, how long the scan took, which framework the detected variables suggest (for example "react"), and, if the scan failed, a category such as "restricted page".</li>
-                <li><strong>Feature use:</strong> which tab, filter, search box, copy or export button, theme, donate link or website link you used. Searches are counted; the search text is not sent.</li>
+                <li><strong>Feature use:</strong> which tab, filter, search box, copy or export button, theme, donate link, website link or feedback link you used. Searches are counted; the search text is not sent.</li>
+                <li><strong>Review requests:</strong> if the Extension asks you for a Chrome Web Store review, that it asked, whether it was the first or second time, and whether you chose to leave a review, report a problem or close the request. Reviews and GitHub issues are written on those sites, under their own privacy policies; the Extension does not see or send what you write there.</li>
                 <li><strong>Install and update events</strong>, with the previous version number on update.</li>
                 <li><strong>With every event:</strong> the extension version, a random install ID, and a session ID based on the time.</li>
             </ul>
@@ -218,6 +219,7 @@
                 <li>Your light/dark theme choice</li>
                 <li>Your analytics choice</li>
                 <li>The random analytics install ID (only while analytics is on) and the current analytics session</li>
+                <li>Counts that decide when to ask for a review: when the Extension first ran, how many scans found variables and on how many days, how many times it has asked, and whether you answered. These never leave your device.</li>
             </ul>
 
             <h2>Other Network Requests</h2>
@@ -245,7 +247,7 @@
                 </tr>
                 <tr>
                     <td><code>storage</code></td>
-                    <td>To remember your theme and analytics choices and the analytics install ID</td>
+                    <td>To remember your theme and analytics choices, the analytics install ID, and when to ask for a review</td>
                 </tr>
                 <tr>
                     <td><code>&lt;all_urls&gt;</code></td>

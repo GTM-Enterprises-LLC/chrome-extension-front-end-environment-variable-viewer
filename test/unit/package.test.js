@@ -18,6 +18,7 @@ const PROJECT_FILES = [
   'popup.js',
   'analytics.js',
   'analytics-config.js',
+  'feedback.js',
   'icon16.png',
   'icon48.png',
   'icon128.png',
@@ -68,6 +69,7 @@ test('builds a zip of only the runtime files, with the credentials injected', (t
     'analytics-config.js',
     'analytics.js',
     'background.js',
+    'feedback.js',
     'icon128.png',
     'icon16.png',
     'icon48.png',
@@ -156,10 +158,9 @@ test('refuses when popup.html loads a file that is not packaged', (t) => {
 test('refuses when the service worker imports a file that is not packaged', (t) => {
   const root = fixture(t);
   const worker = path.join(root, 'background.js');
-  fs.writeFileSync(
-    worker,
-    fs.readFileSync(worker, 'utf8').replace("'analytics.js')", "'analytics.js', 'missing.js')")
-  );
+  const source = fs.readFileSync(worker, 'utf8');
+  assert.ok(source.includes('importScripts('), 'fixture: background.js no longer calls importScripts');
+  fs.writeFileSync(worker, source.replace('importScripts(', "importScripts('missing.js', "));
   const result = run(root, { env: CREDENTIALS });
   assert.equal(result.status, 1);
   assert.match(result.stderr, /background\.js references missing\.js/);

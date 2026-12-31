@@ -62,7 +62,8 @@
     copy_all: { var_count: count },
     export_file: { format: oneOf(['json', 'env']), var_count: count },
     theme_changed: { theme: oneOf(['light', 'dark']) },
-    outbound_click: { target: oneOf(['donate', 'website']) },
+    outbound_click: { target: oneOf(['donate', 'website', 'feedback']) },
+    review_prompt: { action: oneOf(['shown', 'review', 'problem', 'dismiss']), ask_number: count },
   });
 
   const hasOwn = (object, key) => Object.prototype.hasOwnProperty.call(object, key);

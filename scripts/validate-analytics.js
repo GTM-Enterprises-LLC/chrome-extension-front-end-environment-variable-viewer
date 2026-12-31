@@ -34,7 +34,8 @@ const SAMPLES = {
   copy_all: { var_count: 9 },
   export_file: { format: 'env', var_count: 9 },
   theme_changed: { theme: 'dark' },
-  outbound_click: { target: 'donate' },
+  outbound_click: { target: 'feedback' },
+  review_prompt: { action: 'shown', ask_number: 1 },
 };
 
 function memoryArea() {
